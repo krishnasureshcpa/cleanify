@@ -1,0 +1,24 @@
+[package]
+name = "cleanify"
+version = "1.0.0"
+description = "Privacy-first Mac cleanup tool"
+authors = ["Cleanify Team"]
+license = "MIT"
+edition = "2021"
+
+[lib]
+name = "cleanify_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "1", features = [] }
+
+[dependencies]
+tauri = { version = "1", features = ["shell-open", "system-tray"], default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+log = "0.4"
+walkdir = "2"
+dirs = "5"
+thiserror = "1"
+chrono = "0.4"

@@ -1,0 +1,38 @@
+version: 0.0.1
+project:
+  name: cleanify
+  language: rust + typescript
+  framework: tauri-2 + react-19
+  build_system: cargo + npm
+  platform: macos
+quality:
+  format: true
+  lint: true
+  test: false  # TODO: Add tests after Phase 1
+  typescript_strict: true
+tools:
+  task_runner: npm
+  formatter: prettier
+  linter: eslint
+conventions:
+  commit_style: conventional
+  naming: camelCase (TS) / snake_case (Rust)
+  indent: 2 spaces (TS) / 4 spaces (Rust)
+  error_handling: Result<T, Error> no unwrap()
+protected_paths:
+  - /System
+  - /usr
+  - /bin
+  - /sbin
+  - /etc
+  - /var/db
+  - ~/Library/Keychains
+  - ~/Library/Application Support/com.apple.*
+animation:
+  spring_stiffness: 320
+  spring_damping: 28
+  page_transition_stiffness: 260
+  page_transition_damping: 30
+  page_transition_mass: 0.9
+  counter_stiffness: 400
+  counter_damping: 40
